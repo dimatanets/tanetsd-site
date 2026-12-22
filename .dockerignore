@@ -1,0 +1,7 @@
+.git
+.idea
+.dockerignore
+Dockerfile
+docker-compose.yml
+README.md
+**/check-*.png
