@@ -1,0 +1,108 @@
+# Dmytro Tanets, Product Designer
+
+> Product designer based in Oradea, Romania, with 10+ years in design and a focus on product design since 2018. Designs web platforms, mobile apps and websites, mostly in B2B and fintech. Good with messy briefs and often the only designer on the team. Open to full-time roles and freelance projects.
+
+Last updated: December 2026
+
+## Profile
+
+- Name: Dmytro Tanets
+- Role: Product Designer (also UX/UI Designer)
+- Location: Oradea, Romania (EET, UTC+2)
+- Work format: remote
+- Availability: open to both full-time roles and freelance projects
+- Experience: 10+ years in design, product design since 2018
+- Languages: English (used at work every day for 5+ years), Ukrainian and Russian (native)
+- Education: Graphic and Web Design, IT STEP Academy; BSc in Chemical Engineering
+
+## Contact
+
+- Email: dmitriytanets@gmail.com
+- Telegram: https://t.me/tanetsdmitriy
+- Phone and WhatsApp: +40 759 386 520
+- LinkedIn: https://www.linkedin.com/in/dmitriytanets
+- CV (PDF): https://tanetsd.shintio.space/cv.pdf
+- Contact page: https://tanetsd.shintio.space/contact/
+
+## About
+
+Dmytro is at his best when a project starts with uncertainty: a rough idea, a broken prototype or several stakeholders who want different things. He works out how the product should behave, agrees it with the team and turns it into a clear interface.
+
+He has worked in product companies, in agencies and as a freelancer. Most of his projects had complex logic, many user roles or years of legacy behind them. He usually works directly with founders, product managers and developers, and stays involved while the product is being built.
+
+AI is part of his daily work. He designs in Figma and in code with AI agents, so a team can click through a working prototype early on.
+
+## Experience
+
+- Fintech and investments: a share registry, a loan management platform, an investment portfolio tracker designed from scratch, and a personal finance app
+- Banking: a content platform for bank advisers and their clients, risk assessment tools and interactive forms
+- Retail and restaurants: a web ERP, admin panels, point of sale software for shops and restaurants, self-checkout, QR menus and ordering
+- Team communication: a calendar for a team messenger, based on user interviews, surveys and remote usability tests
+- Property and legal: a platform for preparing property sale documents
+- Mobile apps: finance, sleep and dreams, car service and loyalty
+- Configurators: cars, tyres, furniture and modular buildings, with live pricing and quote requests
+- Websites: company sites and landing pages in many different fields
+
+## Skills
+
+- Product design from a rough brief to developer handoff
+- UX and UI design for web platforms, iOS and Android
+- Information architecture and complex, logic-heavy interfaces
+- Design systems from scratch, components and design tokens
+- Prototyping in Figma and in code with AI agents
+- UX audits and product analytics, including setting up events and metrics with developers
+- User interviews, surveys, diary studies and remote usability testing
+- Redesign of legacy products and AI-generated prototypes
+- Website and landing page design
+- Interface animation
+
+## Tools
+
+- Design: Figma, FigJam, Photoshop, Illustrator
+- Motion: Figma Motion, Rive, Principle
+- Analytics and research: PostHog, Microsoft Clarity, Hotjar, Maze
+- AI: Claude Code, Claude Design, Antigravity, Gemini, Midjourney, Higgsfield
+- Teamwork: Jira, Linear, Notion, Miro
+
+## Good fit for
+
+- Full-time: product designer or UX/UI designer roles, especially on complex products
+- Freelance: designing an app or web platform from scratch, redesigning an existing product, turning an AI-generated prototype into a proper product, company websites and landing pages
+
+## Selected work
+
+### My Money Medic
+- Link: https://tanetsd.shintio.space/work/my-money-medic/
+- Domain: personal finance, mobile app
+- Description: A cross-platform personal finance app with a wellbeing score, cash flow, investments, savings goals and an AI assistant. The client had a web prototype that barely worked. Dmytro agreed the feature list with the client and designed the app almost from scratch.
+- Role: product designer, from the feature list to the final screens
+
+### Share registry
+- Link: https://tanetsd.shintio.space/work/share-registry/
+- Domain: fintech, investment management, B2B web platform
+- Description: A platform where funds and private companies keep track of their investors, set unit prices, approve subscriptions and redemptions, pay distributions and hold investor meetings. Part of it was already built when Dmytro joined, so he designed around it.
+- Role: product designer
+
+### Interpretr AI
+- Link: https://tanetsd.shintio.space/work/interpretr-ai/
+- Domain: AI, wellbeing, iOS app
+- Description: A dream journal that finds the symbols in a dream, explains them and turns the dream into a picture. It also tracks sleep quality.
+- Role: led the design from approved wireframes through development
+
+### Car service app
+- Link: https://tanetsd.shintio.space/work/car-service-app/
+- Domain: automotive, loyalty, iOS and Android app
+- Description: A loyalty app for a pickup truck dealer with its own service centres. Owners earn rewards, use them to pay part of the bill with a QR code, book a service and compare before and after photos of the work.
+- Role: the only designer
+
+### PulsePoint
+- Link: https://tanetsd.shintio.space/work/pulsepoint/
+- Domain: B2B SaaS, AI phone and SMS surveys
+- Description: A platform that runs surveys by automated calls and text messages, then sums up the answers with AI. Dmytro turned a one-page MVP into clear steps: setup, questions, contacts, live tracking and results.
+- Role: the only designer, working with two developers and a project manager
+
+### Websites
+- Link: https://tanetsd.shintio.space/work/websites/
+- Domain: company websites and landing pages
+- Description: Websites for very different fields: AI, accounting, crypto, holidays, energy, medicine, property and more. Includes QRE, Reckon Labs, Sharon AI, Tuross Beach, The Capital Network, Top End Energy, Infomatix, Poghosyan Clinic, Bare Media, Indigo Capital and Defiway.
+- Role: website designer

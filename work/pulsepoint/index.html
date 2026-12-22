@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F2F2F2">
+<title>PulsePoint | Dmytro Tanets</title>
+<meta name="description" content="A platform that runs surveys by automated phone calls and text messages, then sums up the answers with AI. The client came with an AI-generated MVP where a whole survey lived on one long page. As the only designer, I split it into clear steps, from setup to results, and put together a component library.">
+<link rel="canonical" href="https://tanetsd.shintio.space/work/pulsepoint/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for AI assistants">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dmytro Tanets">
+<meta property="og:title" content="PulsePoint | Dmytro Tanets">
+<meta property="og:description" content="A platform that runs surveys by automated phone calls and text messages, then sums up the answers with AI. The client came with an AI-generated MVP where a whole survey lived on one long page. As the only designer, I split it into clear steps, from setup to results, and put together a component library.">
+<meta property="og:url" content="https://tanetsd.shintio.space/work/pulsepoint/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PulsePoint | Dmytro Tanets">
+<meta name="twitter:description" content="A platform that runs surveys by automated phone calls and text messages, then sums up the answers with AI. The client came with an AI-generated MVP where a whole survey lived on one long page. As the only designer, I split it into clear steps, from setup to results, and put together a component library.">
+<meta property="og:image" content="https://tanetsd.shintio.space/media/pulsepoint/thumb-1280.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="A laptop showing the PulsePoint survey results screen on a purple background">
+<meta name="twitter:image" content="https://tanetsd.shintio.space/media/pulsepoint/thumb-1280.jpg">
+<meta name="twitter:image:alt" content="A laptop showing the PulsePoint survey results screen on a purple background">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-tight-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script src="/main.js" defer></script>
+<!-- Pages are prepared in the background, so the thumb animation has a ready page to land on:
+     Next project and All projects right away, other links when hovered or pressed -->
+<script type="speculationrules">{"prerender":[{"where":{"selector_matches":".next, .back"},"eagerness":"immediate"},{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+<script>
+// Carousels follow the clock, so the home thumb and the case page show the same screens during the transition.
+document.documentElement.style.setProperty('--now', (Date.now() % 3600000) + 'ms');
+</script>
+
+<script>
+// Only one thumb travels in a transition: the one of the case being opened, or of the case being left for the home page.
+const slugOf = (u) => new URL(u, location.href).pathname.split('/work/')[1]?.split('/')[0];
+const keepOnly = (slug) => document.querySelectorAll('.thumb').forEach((t) => {
+  if (t.style.viewTransitionName !== 'thumb-' + slug) t.style.viewTransitionName = 'none';
+});
+addEventListener('pageswap', (e) => {
+  if (!e.viewTransition || !e.activation?.entry) return;
+  keepOnly(slugOf(e.activation.entry.url) || slugOf(location.href));
+});
+addEventListener('pagereveal', (e) => {
+  if (!e.viewTransition || !window.navigation?.activation?.from) return;
+  const here = slugOf(location.href);
+  const from = slugOf(navigation.activation.from.url);
+  keepOnly(here || from);
+  // Back on the home page: put that case's card on screen, so its thumb has somewhere to land.
+  if (!here && from) document.querySelector('.card[href$="/work/' + from + '/"]')?.scrollIntoView({ block: 'center', behavior: 'instant' });
+});
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"PulsePoint","description":"A platform that runs surveys by automated phone calls and text messages, then sums up the answers with AI. The client came with an AI-generated MVP where a whole survey lived on one long page. As the only designer, I split it into clear steps, from setup to results, and put together a component library.","url":"https://tanetsd.shintio.space/work/pulsepoint/","about":"B2B SaaS, AI phone and SMS surveys","image":"https://tanetsd.shintio.space/media/pulsepoint/thumb-1280.jpg","creator":{"@type":"Person","name":"Dmytro Tanets","jobTitle":"Product Designer","description":"Product designer with 10+ years in design and a focus on product design since 2018. Designs web platforms, mobile apps and websites, mostly in B2B and fintech. Good with messy briefs and often the only designer on the team. Open to full-time roles and freelance projects.","url":"https://tanetsd.shintio.space/","email":"mailto:dmitriytanets@gmail.com","telephone":"+40759386520","address":{"@type":"PostalAddress","addressLocality":"Oradea","addressCountry":"Romania"},"sameAs":["https://www.linkedin.com/in/dmitriytanets","https://t.me/tanetsdmitriy"],"knowsAbout":["Product design","UX design","UI design","Mobile app design","Web platforms","Fintech","B2B products","Design systems","Prototyping","UX audits","Website design"],"knowsLanguage":["en","uk","ru"]}}</script>
+</head>
+<body>
+<header class="site-header container">
+<a class="site-name" href="/">Dmytro Tanets</a>
+<nav class="site-nav" aria-label="Main">
+<a href="/#work">Work</a>
+<a href="/cv.pdf">CV</a>
+<a href="/contact/">Contact</a>
+</nav>
+</header>
+<main class="container">
+<article class="case">
+<div class="case-intro">
+<a class="back" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 26 15.41 24.59 7.83 17 28 17 28 15 7.83 15 15.41 7.41 14 6 4 16 14 26z"/></svg>All projects</a>
+<h1>PulsePoint</h1>
+<p>A platform that runs surveys by automated phone calls and text messages, then sums up the answers with AI. The client came with an AI-generated MVP where a whole survey lived on one long page. As the only designer, I split it into clear steps, from setup to results, and put together a component library.</p>
+</div>
+<div class="case-media">
+<figure>
+<picture>
+<source type="image/avif" srcset="/media/pulsepoint/thumb-640.avif 640w, /media/pulsepoint/thumb-960.avif 960w, /media/pulsepoint/thumb-1280.avif 1280w, /media/pulsepoint/thumb-1920.avif 1920w, /media/pulsepoint/thumb-2560.avif 2560w, /media/pulsepoint/thumb-2880.avif 2880w" sizes="(min-width: 1920px) 1162px, (min-width: 960px) calc(80.55vw - 368px), (min-width: 600px) 88.88vw, calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/pulsepoint/thumb-640.webp 640w, /media/pulsepoint/thumb-960.webp 960w, /media/pulsepoint/thumb-1280.webp 1280w, /media/pulsepoint/thumb-1920.webp 1920w, /media/pulsepoint/thumb-2560.webp 2560w, /media/pulsepoint/thumb-2880.webp 2880w" sizes="(min-width: 1920px) 1162px, (min-width: 960px) calc(80.55vw - 368px), (min-width: 600px) 88.88vw, calc(100vw - 40px)">
+<img src="/media/pulsepoint/thumb-1280.jpg" srcset="/media/pulsepoint/thumb-640.jpg 640w, /media/pulsepoint/thumb-960.jpg 960w, /media/pulsepoint/thumb-1280.jpg 1280w, /media/pulsepoint/thumb-1920.jpg 1920w, /media/pulsepoint/thumb-2560.jpg 2560w, /media/pulsepoint/thumb-2880.jpg 2880w" sizes="(min-width: 1920px) 1162px, (min-width: 960px) calc(80.55vw - 368px), (min-width: 600px) 88.88vw, calc(100vw - 40px)" width="2880" height="2160" alt="A laptop showing the PulsePoint survey results screen on a purple background" class="ratio-4x3 thumb" style="view-transition-name: thumb-pulsepoint" loading="eager" fetchpriority="high">
+</picture>
+</figure>
+<figure>
+<picture>
+<source type="image/avif" srcset="/media/pulsepoint/shot-1-640.avif 640w, /media/pulsepoint/shot-1-960.avif 960w, /media/pulsepoint/shot-1-1280.avif 1280w, /media/pulsepoint/shot-1-1920.avif 1920w, /media/pulsepoint/shot-1-2560.avif 2560w, /media/pulsepoint/shot-1-2880.avif 2880w" sizes="(min-width: 1920px) 1162px, (min-width: 960px) calc(80.55vw - 368px), (min-width: 600px) 88.88vw, calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/pulsepoint/shot-1-640.webp 640w, /media/pulsepoint/shot-1-960.webp 960w, /media/pulsepoint/shot-1-1280.webp 1280w, /media/pulsepoint/shot-1-1920.webp 1920w, /media/pulsepoint/shot-1-2560.webp 2560w, /media/pulsepoint/shot-1-2880.webp 2880w" sizes="(min-width: 1920px) 1162px, (min-width: 960px) calc(80.55vw - 368px), (min-width: 600px) 88.88vw, calc(100vw - 40px)">
+<img src="/media/pulsepoint/shot-1-1280.jpg" srcset="/media/pulsepoint/shot-1-640.jpg 640w, /media/pulsepoint/shot-1-960.jpg 960w, /media/pulsepoint/shot-1-1280.jpg 1280w, /media/pulsepoint/shot-1-1920.jpg 1920w, /media/pulsepoint/shot-1-2560.jpg 2560w, /media/pulsepoint/shot-1-2880.jpg 2880w" sizes="(min-width: 1920px) 1162px, (min-width: 960px) calc(80.55vw - 368px), (min-width: 600px) 88.88vw, calc(100vw - 40px)" width="2880" height="2160" alt="Survey settings with a test poll panel" class="ratio-4x3" fetchpriority="low">
+</picture>
+</figure>
+<figure>
+<picture>
+<source type="image/avif" srcset="/media/pulsepoint/shot-2-640.avif 640w, /media/pulsepoint/shot-2-960.avif 960w, /media/pulsepoint/shot-2-1280.avif 1280w, /media/pulsepoint/shot-2-1920.avif 1920w, /media/pulsepoint/shot-2-2560.avif 2560w, /media/pulsepoint/shot-2-2880.avif 2880w" sizes="(min-width: 1920px) 1162px, (min-width: 960px) calc(80.55vw - 368px), (min-width: 600px) 88.88vw, calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/pulsepoint/shot-2-640.webp 640w, /media/pulsepoint/shot-2-960.webp 960w, /media/pulsepoint/shot-2-1280.webp 1280w, /media/pulsepoint/shot-2-1920.webp 1920w, /media/pulsepoint/shot-2-2560.webp 2560w, /media/pulsepoint/shot-2-2880.webp 2880w" sizes="(min-width: 1920px) 1162px, (min-width: 960px) calc(80.55vw - 368px), (min-width: 600px) 88.88vw, calc(100vw - 40px)">
+<img src="/media/pulsepoint/shot-2-1280.jpg" srcset="/media/pulsepoint/shot-2-640.jpg 640w, /media/pulsepoint/shot-2-960.jpg 960w, /media/pulsepoint/shot-2-1280.jpg 1280w, /media/pulsepoint/shot-2-1920.jpg 1920w, /media/pulsepoint/shot-2-2560.jpg 2560w, /media/pulsepoint/shot-2-2880.jpg 2880w" sizes="(min-width: 1920px) 1162px, (min-width: 960px) calc(80.55vw - 368px), (min-width: 600px) 88.88vw, calc(100vw - 40px)" width="2880" height="2160" alt="The question builder with multiple choice and single choice questions" class="ratio-4x3" fetchpriority="low">
+</picture>
+</figure>
+<figure>
+<picture>
+<source type="image/avif" srcset="/media/pulsepoint/shot-3-640.avif 640w, /media/pulsepoint/shot-3-960.avif 960w, /media/pulsepoint/shot-3-1280.avif 1280w, /media/pulsepoint/shot-3-1920.avif 1920w, /media/pulsepoint/shot-3-2560.avif 2560w, /media/pulsepoint/shot-3-2880.avif 2880w" sizes="(min-width: 1920px) 1162px, (min-width: 960px) calc(80.55vw - 368px), (min-width: 600px) 88.88vw, calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/pulsepoint/shot-3-640.webp 640w, /media/pulsepoint/shot-3-960.webp 960w, /media/pulsepoint/shot-3-1280.webp 1280w, /media/pulsepoint/shot-3-1920.webp 1920w, /media/pulsepoint/shot-3-2560.webp 2560w, /media/pulsepoint/shot-3-2880.webp 2880w" sizes="(min-width: 1920px) 1162px, (min-width: 960px) calc(80.55vw - 368px), (min-width: 600px) 88.88vw, calc(100vw - 40px)">
+<img src="/media/pulsepoint/shot-3-1280.jpg" srcset="/media/pulsepoint/shot-3-640.jpg 640w, /media/pulsepoint/shot-3-960.jpg 960w, /media/pulsepoint/shot-3-1280.jpg 1280w, /media/pulsepoint/shot-3-1920.jpg 1920w, /media/pulsepoint/shot-3-2560.jpg 2560w, /media/pulsepoint/shot-3-2880.jpg 2880w" sizes="(min-width: 1920px) 1162px, (min-width: 960px) calc(80.55vw - 368px), (min-width: 600px) 88.88vw, calc(100vw - 40px)" width="2880" height="2160" alt="Live tracking of calls and text messages for each contact" class="ratio-4x3" fetchpriority="low">
+</picture>
+</figure>
+<figure>
+<picture>
+<source type="image/avif" srcset="/media/pulsepoint/shot-4-640.avif 640w, /media/pulsepoint/shot-4-960.avif 960w, /media/pulsepoint/shot-4-1280.avif 1280w, /media/pulsepoint/shot-4-1920.avif 1920w, /media/pulsepoint/shot-4-2560.avif 2560w, /media/pulsepoint/shot-4-2880.avif 2880w" sizes="(min-width: 1920px) 1162px, (min-width: 960px) calc(80.55vw - 368px), (min-width: 600px) 88.88vw, calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/pulsepoint/shot-4-640.webp 640w, /media/pulsepoint/shot-4-960.webp 960w, /media/pulsepoint/shot-4-1280.webp 1280w, /media/pulsepoint/shot-4-1920.webp 1920w, /media/pulsepoint/shot-4-2560.webp 2560w, /media/pulsepoint/shot-4-2880.webp 2880w" sizes="(min-width: 1920px) 1162px, (min-width: 960px) calc(80.55vw - 368px), (min-width: 600px) 88.88vw, calc(100vw - 40px)">
+<img src="/media/pulsepoint/shot-4-1280.jpg" srcset="/media/pulsepoint/shot-4-640.jpg 640w, /media/pulsepoint/shot-4-960.jpg 960w, /media/pulsepoint/shot-4-1280.jpg 1280w, /media/pulsepoint/shot-4-1920.jpg 1920w, /media/pulsepoint/shot-4-2560.jpg 2560w, /media/pulsepoint/shot-4-2880.jpg 2880w" sizes="(min-width: 1920px) 1162px, (min-width: 960px) calc(80.55vw - 368px), (min-width: 600px) 88.88vw, calc(100vw - 40px)" width="2880" height="2160" alt="Survey results with a response breakdown and an AI summary" class="ratio-4x3" fetchpriority="low">
+</picture>
+</figure>
+<a class="next" href="/work/websites/">
+<div>
+<span>Next project</span>
+<strong>Websites</strong>
+</div>
+<div class="ratio-4x3 thumb carousel" style="view-transition-name: thumb-websites; --screens: 11">
+<div class="carousel-track">
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-sharon-ai-640.avif 640w, /media/websites/screen-sharon-ai-960.avif 960w, /media/websites/screen-sharon-ai-1280.avif 1280w, /media/websites/screen-sharon-ai-1440.avif 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<source type="image/webp" srcset="/media/websites/screen-sharon-ai-640.webp 640w, /media/websites/screen-sharon-ai-960.webp 960w, /media/websites/screen-sharon-ai-1280.webp 1280w, /media/websites/screen-sharon-ai-1440.webp 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<img src="/media/websites/screen-sharon-ai-1280.jpg" srcset="/media/websites/screen-sharon-ai-640.jpg 640w, /media/websites/screen-sharon-ai-960.jpg 960w, /media/websites/screen-sharon-ai-1280.jpg 1280w, /media/websites/screen-sharon-ai-1440.jpg 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw" width="1440" height="900" alt="Sharon AI website, GPU cloud provider" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-qre-640.avif 640w, /media/websites/screen-qre-960.avif 960w, /media/websites/screen-qre-1280.avif 1280w, /media/websites/screen-qre-1440.avif 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<source type="image/webp" srcset="/media/websites/screen-qre-640.webp 640w, /media/websites/screen-qre-960.webp 960w, /media/websites/screen-qre-1280.webp 1280w, /media/websites/screen-qre-1440.webp 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<img src="/media/websites/screen-qre-1280.jpg" srcset="/media/websites/screen-qre-640.jpg 640w, /media/websites/screen-qre-960.jpg 960w, /media/websites/screen-qre-1280.jpg 1280w, /media/websites/screen-qre-1440.jpg 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw" width="1440" height="900" alt="QRE website, AI engineering company" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-reckon-labs-640.avif 640w, /media/websites/screen-reckon-labs-960.avif 960w, /media/websites/screen-reckon-labs-1280.avif 1280w, /media/websites/screen-reckon-labs-1440.avif 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<source type="image/webp" srcset="/media/websites/screen-reckon-labs-640.webp 640w, /media/websites/screen-reckon-labs-960.webp 960w, /media/websites/screen-reckon-labs-1280.webp 1280w, /media/websites/screen-reckon-labs-1440.webp 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<img src="/media/websites/screen-reckon-labs-1280.jpg" srcset="/media/websites/screen-reckon-labs-640.jpg 640w, /media/websites/screen-reckon-labs-960.jpg 960w, /media/websites/screen-reckon-labs-1280.jpg 1280w, /media/websites/screen-reckon-labs-1440.jpg 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw" width="1440" height="900" alt="Reckon Labs website, accounting software lab" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-tuross-beach-640.avif 640w, /media/websites/screen-tuross-beach-960.avif 960w, /media/websites/screen-tuross-beach-1280.avif 1280w, /media/websites/screen-tuross-beach-1440.avif 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<source type="image/webp" srcset="/media/websites/screen-tuross-beach-640.webp 640w, /media/websites/screen-tuross-beach-960.webp 960w, /media/websites/screen-tuross-beach-1280.webp 1280w, /media/websites/screen-tuross-beach-1440.webp 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<img src="/media/websites/screen-tuross-beach-1280.jpg" srcset="/media/websites/screen-tuross-beach-640.jpg 640w, /media/websites/screen-tuross-beach-960.jpg 960w, /media/websites/screen-tuross-beach-1280.jpg 1280w, /media/websites/screen-tuross-beach-1440.jpg 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw" width="1440" height="900" alt="Tuross Beach website, cabins and campsites by the sea" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-tcn-640.avif 640w, /media/websites/screen-tcn-960.avif 960w, /media/websites/screen-tcn-1280.avif 1280w, /media/websites/screen-tcn-1440.avif 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<source type="image/webp" srcset="/media/websites/screen-tcn-640.webp 640w, /media/websites/screen-tcn-960.webp 960w, /media/websites/screen-tcn-1280.webp 1280w, /media/websites/screen-tcn-1440.webp 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<img src="/media/websites/screen-tcn-1280.jpg" srcset="/media/websites/screen-tcn-640.jpg 640w, /media/websites/screen-tcn-960.jpg 960w, /media/websites/screen-tcn-1280.jpg 1280w, /media/websites/screen-tcn-1440.jpg 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw" width="1440" height="900" alt="The Capital Network website, investor relations agency" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-top-end-energy-640.avif 640w, /media/websites/screen-top-end-energy-960.avif 960w, /media/websites/screen-top-end-energy-1280.avif 1280w, /media/websites/screen-top-end-energy-1440.avif 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<source type="image/webp" srcset="/media/websites/screen-top-end-energy-640.webp 640w, /media/websites/screen-top-end-energy-960.webp 960w, /media/websites/screen-top-end-energy-1280.webp 1280w, /media/websites/screen-top-end-energy-1440.webp 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<img src="/media/websites/screen-top-end-energy-1280.jpg" srcset="/media/websites/screen-top-end-energy-640.jpg 640w, /media/websites/screen-top-end-energy-960.jpg 960w, /media/websites/screen-top-end-energy-1280.jpg 1280w, /media/websites/screen-top-end-energy-1440.jpg 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw" width="1440" height="900" alt="Top End Energy website, natural hydrogen and helium company" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-infomatix-640.avif 640w, /media/websites/screen-infomatix-960.avif 960w, /media/websites/screen-infomatix-1280.avif 1280w, /media/websites/screen-infomatix-1440.avif 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<source type="image/webp" srcset="/media/websites/screen-infomatix-640.webp 640w, /media/websites/screen-infomatix-960.webp 960w, /media/websites/screen-infomatix-1280.webp 1280w, /media/websites/screen-infomatix-1440.webp 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<img src="/media/websites/screen-infomatix-1280.jpg" srcset="/media/websites/screen-infomatix-640.jpg 640w, /media/websites/screen-infomatix-960.jpg 960w, /media/websites/screen-infomatix-1280.jpg 1280w, /media/websites/screen-infomatix-1440.jpg 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw" width="1440" height="900" alt="Infomatix website, ESG research company" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-poghosyan-clinic-640.avif 640w, /media/websites/screen-poghosyan-clinic-960.avif 960w, /media/websites/screen-poghosyan-clinic-1280.avif 1280w, /media/websites/screen-poghosyan-clinic-1440.avif 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<source type="image/webp" srcset="/media/websites/screen-poghosyan-clinic-640.webp 640w, /media/websites/screen-poghosyan-clinic-960.webp 960w, /media/websites/screen-poghosyan-clinic-1280.webp 1280w, /media/websites/screen-poghosyan-clinic-1440.webp 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<img src="/media/websites/screen-poghosyan-clinic-1280.jpg" srcset="/media/websites/screen-poghosyan-clinic-640.jpg 640w, /media/websites/screen-poghosyan-clinic-960.jpg 960w, /media/websites/screen-poghosyan-clinic-1280.jpg 1280w, /media/websites/screen-poghosyan-clinic-1440.jpg 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw" width="1440" height="900" alt="Poghosyan Clinic website, plastic surgery clinic" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-bare-media-640.avif 640w, /media/websites/screen-bare-media-960.avif 960w, /media/websites/screen-bare-media-1280.avif 1280w, /media/websites/screen-bare-media-1440.avif 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<source type="image/webp" srcset="/media/websites/screen-bare-media-640.webp 640w, /media/websites/screen-bare-media-960.webp 960w, /media/websites/screen-bare-media-1280.webp 1280w, /media/websites/screen-bare-media-1440.webp 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<img src="/media/websites/screen-bare-media-1280.jpg" srcset="/media/websites/screen-bare-media-640.jpg 640w, /media/websites/screen-bare-media-960.jpg 960w, /media/websites/screen-bare-media-1280.jpg 1280w, /media/websites/screen-bare-media-1440.jpg 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw" width="1440" height="900" alt="Bare Media website, IT services company" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-indigo-capital-640.avif 640w, /media/websites/screen-indigo-capital-960.avif 960w, /media/websites/screen-indigo-capital-1280.avif 1280w, /media/websites/screen-indigo-capital-1440.avif 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<source type="image/webp" srcset="/media/websites/screen-indigo-capital-640.webp 640w, /media/websites/screen-indigo-capital-960.webp 960w, /media/websites/screen-indigo-capital-1280.webp 1280w, /media/websites/screen-indigo-capital-1440.webp 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<img src="/media/websites/screen-indigo-capital-1280.jpg" srcset="/media/websites/screen-indigo-capital-640.jpg 640w, /media/websites/screen-indigo-capital-960.jpg 960w, /media/websites/screen-indigo-capital-1280.jpg 1280w, /media/websites/screen-indigo-capital-1440.jpg 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw" width="1440" height="900" alt="Indigo Capital website, residential property developer" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-defiway-640.avif 640w, /media/websites/screen-defiway-960.avif 960w, /media/websites/screen-defiway-1280.avif 1280w, /media/websites/screen-defiway-1440.avif 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<source type="image/webp" srcset="/media/websites/screen-defiway-640.webp 640w, /media/websites/screen-defiway-960.webp 960w, /media/websites/screen-defiway-1280.webp 1280w, /media/websites/screen-defiway-1440.webp 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<img src="/media/websites/screen-defiway-1280.jpg" srcset="/media/websites/screen-defiway-640.jpg 640w, /media/websites/screen-defiway-960.jpg 960w, /media/websites/screen-defiway-1280.jpg 1280w, /media/websites/screen-defiway-1440.jpg 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw" width="1440" height="900" alt="Defiway API website, crypto bridging API" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-sharon-ai-640.avif 640w, /media/websites/screen-sharon-ai-960.avif 960w, /media/websites/screen-sharon-ai-1280.avif 1280w, /media/websites/screen-sharon-ai-1440.avif 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<source type="image/webp" srcset="/media/websites/screen-sharon-ai-640.webp 640w, /media/websites/screen-sharon-ai-960.webp 960w, /media/websites/screen-sharon-ai-1280.webp 1280w, /media/websites/screen-sharon-ai-1440.webp 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<img src="/media/websites/screen-sharon-ai-1280.jpg" srcset="/media/websites/screen-sharon-ai-640.jpg 640w, /media/websites/screen-sharon-ai-960.jpg 960w, /media/websites/screen-sharon-ai-1280.jpg 1280w, /media/websites/screen-sharon-ai-1440.jpg 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw" width="1440" height="900" alt="" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-qre-640.avif 640w, /media/websites/screen-qre-960.avif 960w, /media/websites/screen-qre-1280.avif 1280w, /media/websites/screen-qre-1440.avif 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<source type="image/webp" srcset="/media/websites/screen-qre-640.webp 640w, /media/websites/screen-qre-960.webp 960w, /media/websites/screen-qre-1280.webp 1280w, /media/websites/screen-qre-1440.webp 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<img src="/media/websites/screen-qre-1280.jpg" srcset="/media/websites/screen-qre-640.jpg 640w, /media/websites/screen-qre-960.jpg 960w, /media/websites/screen-qre-1280.jpg 1280w, /media/websites/screen-qre-1440.jpg 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw" width="1440" height="900" alt="" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-reckon-labs-640.avif 640w, /media/websites/screen-reckon-labs-960.avif 960w, /media/websites/screen-reckon-labs-1280.avif 1280w, /media/websites/screen-reckon-labs-1440.avif 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<source type="image/webp" srcset="/media/websites/screen-reckon-labs-640.webp 640w, /media/websites/screen-reckon-labs-960.webp 960w, /media/websites/screen-reckon-labs-1280.webp 1280w, /media/websites/screen-reckon-labs-1440.webp 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<img src="/media/websites/screen-reckon-labs-1280.jpg" srcset="/media/websites/screen-reckon-labs-640.jpg 640w, /media/websites/screen-reckon-labs-960.jpg 960w, /media/websites/screen-reckon-labs-1280.jpg 1280w, /media/websites/screen-reckon-labs-1440.jpg 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw" width="1440" height="900" alt="" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-tuross-beach-640.avif 640w, /media/websites/screen-tuross-beach-960.avif 960w, /media/websites/screen-tuross-beach-1280.avif 1280w, /media/websites/screen-tuross-beach-1440.avif 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<source type="image/webp" srcset="/media/websites/screen-tuross-beach-640.webp 640w, /media/websites/screen-tuross-beach-960.webp 960w, /media/websites/screen-tuross-beach-1280.webp 1280w, /media/websites/screen-tuross-beach-1440.webp 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<img src="/media/websites/screen-tuross-beach-1280.jpg" srcset="/media/websites/screen-tuross-beach-640.jpg 640w, /media/websites/screen-tuross-beach-960.jpg 960w, /media/websites/screen-tuross-beach-1280.jpg 1280w, /media/websites/screen-tuross-beach-1440.jpg 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw" width="1440" height="900" alt="" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-tcn-640.avif 640w, /media/websites/screen-tcn-960.avif 960w, /media/websites/screen-tcn-1280.avif 1280w, /media/websites/screen-tcn-1440.avif 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<source type="image/webp" srcset="/media/websites/screen-tcn-640.webp 640w, /media/websites/screen-tcn-960.webp 960w, /media/websites/screen-tcn-1280.webp 1280w, /media/websites/screen-tcn-1440.webp 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<img src="/media/websites/screen-tcn-1280.jpg" srcset="/media/websites/screen-tcn-640.jpg 640w, /media/websites/screen-tcn-960.jpg 960w, /media/websites/screen-tcn-1280.jpg 1280w, /media/websites/screen-tcn-1440.jpg 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw" width="1440" height="900" alt="" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-top-end-energy-640.avif 640w, /media/websites/screen-top-end-energy-960.avif 960w, /media/websites/screen-top-end-energy-1280.avif 1280w, /media/websites/screen-top-end-energy-1440.avif 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<source type="image/webp" srcset="/media/websites/screen-top-end-energy-640.webp 640w, /media/websites/screen-top-end-energy-960.webp 960w, /media/websites/screen-top-end-energy-1280.webp 1280w, /media/websites/screen-top-end-energy-1440.webp 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<img src="/media/websites/screen-top-end-energy-1280.jpg" srcset="/media/websites/screen-top-end-energy-640.jpg 640w, /media/websites/screen-top-end-energy-960.jpg 960w, /media/websites/screen-top-end-energy-1280.jpg 1280w, /media/websites/screen-top-end-energy-1440.jpg 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw" width="1440" height="900" alt="" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-infomatix-640.avif 640w, /media/websites/screen-infomatix-960.avif 960w, /media/websites/screen-infomatix-1280.avif 1280w, /media/websites/screen-infomatix-1440.avif 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<source type="image/webp" srcset="/media/websites/screen-infomatix-640.webp 640w, /media/websites/screen-infomatix-960.webp 960w, /media/websites/screen-infomatix-1280.webp 1280w, /media/websites/screen-infomatix-1440.webp 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<img src="/media/websites/screen-infomatix-1280.jpg" srcset="/media/websites/screen-infomatix-640.jpg 640w, /media/websites/screen-infomatix-960.jpg 960w, /media/websites/screen-infomatix-1280.jpg 1280w, /media/websites/screen-infomatix-1440.jpg 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw" width="1440" height="900" alt="" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-poghosyan-clinic-640.avif 640w, /media/websites/screen-poghosyan-clinic-960.avif 960w, /media/websites/screen-poghosyan-clinic-1280.avif 1280w, /media/websites/screen-poghosyan-clinic-1440.avif 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<source type="image/webp" srcset="/media/websites/screen-poghosyan-clinic-640.webp 640w, /media/websites/screen-poghosyan-clinic-960.webp 960w, /media/websites/screen-poghosyan-clinic-1280.webp 1280w, /media/websites/screen-poghosyan-clinic-1440.webp 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<img src="/media/websites/screen-poghosyan-clinic-1280.jpg" srcset="/media/websites/screen-poghosyan-clinic-640.jpg 640w, /media/websites/screen-poghosyan-clinic-960.jpg 960w, /media/websites/screen-poghosyan-clinic-1280.jpg 1280w, /media/websites/screen-poghosyan-clinic-1440.jpg 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw" width="1440" height="900" alt="" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-bare-media-640.avif 640w, /media/websites/screen-bare-media-960.avif 960w, /media/websites/screen-bare-media-1280.avif 1280w, /media/websites/screen-bare-media-1440.avif 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<source type="image/webp" srcset="/media/websites/screen-bare-media-640.webp 640w, /media/websites/screen-bare-media-960.webp 960w, /media/websites/screen-bare-media-1280.webp 1280w, /media/websites/screen-bare-media-1440.webp 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<img src="/media/websites/screen-bare-media-1280.jpg" srcset="/media/websites/screen-bare-media-640.jpg 640w, /media/websites/screen-bare-media-960.jpg 960w, /media/websites/screen-bare-media-1280.jpg 1280w, /media/websites/screen-bare-media-1440.jpg 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw" width="1440" height="900" alt="" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-indigo-capital-640.avif 640w, /media/websites/screen-indigo-capital-960.avif 960w, /media/websites/screen-indigo-capital-1280.avif 1280w, /media/websites/screen-indigo-capital-1440.avif 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<source type="image/webp" srcset="/media/websites/screen-indigo-capital-640.webp 640w, /media/websites/screen-indigo-capital-960.webp 960w, /media/websites/screen-indigo-capital-1280.webp 1280w, /media/websites/screen-indigo-capital-1440.webp 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<img src="/media/websites/screen-indigo-capital-1280.jpg" srcset="/media/websites/screen-indigo-capital-640.jpg 640w, /media/websites/screen-indigo-capital-960.jpg 960w, /media/websites/screen-indigo-capital-1280.jpg 1280w, /media/websites/screen-indigo-capital-1440.jpg 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw" width="1440" height="900" alt="" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-defiway-640.avif 640w, /media/websites/screen-defiway-960.avif 960w, /media/websites/screen-defiway-1280.avif 1280w, /media/websites/screen-defiway-1440.avif 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<source type="image/webp" srcset="/media/websites/screen-defiway-640.webp 640w, /media/websites/screen-defiway-960.webp 960w, /media/websites/screen-defiway-1280.webp 1280w, /media/websites/screen-defiway-1440.webp 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw">
+<img src="/media/websites/screen-defiway-1280.jpg" srcset="/media/websites/screen-defiway-640.jpg 640w, /media/websites/screen-defiway-960.jpg 960w, /media/websites/screen-defiway-1280.jpg 1280w, /media/websites/screen-defiway-1440.jpg 1440w" sizes="(min-width: 1920px) 441px, (min-width: 960px) calc(30.6vw - 140px), (min-width: 600px) 34vw, 38vw" width="1440" height="900" alt="" class="carousel-screen" fetchpriority="low">
+</picture>
+</div>
+</div>
+</a>
+</div>
+</article>
+</main>
+<footer class="site-footer container" id="site-footer">
+<a href="mailto:dmitriytanets@gmail.com">dmitriytanets@gmail.com</a>
+</footer>
+</body>
+</html>

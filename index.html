@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F2F2F2">
+<title>Dmytro Tanets | Product Designer</title>
+<meta name="description" content="Portfolio of Dmytro Tanets, a product designer based in Oradea, Romania. 10+ years in design, with a focus on fintech, B2B platforms and mobile apps. Open to full-time roles and freelance projects.">
+<link rel="canonical" href="https://tanetsd.shintio.space/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for AI assistants">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dmytro Tanets">
+<meta property="og:title" content="Dmytro Tanets | Product Designer">
+<meta property="og:description" content="Portfolio of Dmytro Tanets, a product designer based in Oradea, Romania. 10+ years in design, with a focus on fintech, B2B platforms and mobile apps. Open to full-time roles and freelance projects.">
+<meta property="og:url" content="https://tanetsd.shintio.space/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dmytro Tanets | Product Designer">
+<meta name="twitter:description" content="Portfolio of Dmytro Tanets, a product designer based in Oradea, Romania. 10+ years in design, with a focus on fintech, B2B platforms and mobile apps. Open to full-time roles and freelance projects.">
+<meta property="og:image" content="https://tanetsd.shintio.space/media/my-money-medic/thumb-1280.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="My Money Medic home screen on a phone: overall wellbeing score of 78% on a dark green interface">
+<meta name="twitter:image" content="https://tanetsd.shintio.space/media/my-money-medic/thumb-1280.jpg">
+<meta name="twitter:image:alt" content="My Money Medic home screen on a phone: overall wellbeing score of 78% on a dark green interface">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-tight-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script src="/main.js" defer></script>
+<!-- Pages are prepared in the background, so the thumb animation has a ready page to land on:
+     Next project and All projects right away, other links when hovered or pressed -->
+<script type="speculationrules">{"prerender":[{"where":{"selector_matches":".next, .back"},"eagerness":"immediate"},{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+<script>
+// Carousels follow the clock, so the home thumb and the case page show the same screens during the transition.
+document.documentElement.style.setProperty('--now', (Date.now() % 3600000) + 'ms');
+</script>
+<link rel="expect" href="#site-footer" blocking="render">
+<script>
+// Only one thumb travels in a transition: the one of the case being opened, or of the case being left for the home page.
+const slugOf = (u) => new URL(u, location.href).pathname.split('/work/')[1]?.split('/')[0];
+const keepOnly = (slug) => document.querySelectorAll('.thumb').forEach((t) => {
+  if (t.style.viewTransitionName !== 'thumb-' + slug) t.style.viewTransitionName = 'none';
+});
+addEventListener('pageswap', (e) => {
+  if (!e.viewTransition || !e.activation?.entry) return;
+  keepOnly(slugOf(e.activation.entry.url) || slugOf(location.href));
+});
+addEventListener('pagereveal', (e) => {
+  if (!e.viewTransition || !window.navigation?.activation?.from) return;
+  const here = slugOf(location.href);
+  const from = slugOf(navigation.activation.from.url);
+  keepOnly(here || from);
+  // Back on the home page: put that case's card on screen, so its thumb has somewhere to land.
+  if (!here && from) document.querySelector('.card[href$="/work/' + from + '/"]')?.scrollIntoView({ block: 'center', behavior: 'instant' });
+});
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","name":"Dmytro Tanets | Product Designer","url":"https://tanetsd.shintio.space/","mainEntity":{"@type":"Person","name":"Dmytro Tanets","jobTitle":"Product Designer","description":"Product designer with 10+ years in design and a focus on product design since 2018. Designs web platforms, mobile apps and websites, mostly in B2B and fintech. Good with messy briefs and often the only designer on the team. Open to full-time roles and freelance projects.","url":"https://tanetsd.shintio.space/","email":"mailto:dmitriytanets@gmail.com","telephone":"+40759386520","address":{"@type":"PostalAddress","addressLocality":"Oradea","addressCountry":"Romania"},"sameAs":["https://www.linkedin.com/in/dmitriytanets","https://t.me/tanetsdmitriy"],"knowsAbout":["Product design","UX design","UI design","Mobile app design","Web platforms","Fintech","B2B products","Design systems","Prototyping","UX audits","Website design"],"knowsLanguage":["en","uk","ru"]},"hasPart":[{"@type":"CreativeWork","name":"My Money Medic","description":"A personal finance app that brings spending, investments and savings goals together, with an AI assistant on top. It started as a web prototype that barely worked. I agreed the feature list with the client and designed the app almost from scratch, working closely with the developers.","url":"https://tanetsd.shintio.space/work/my-money-medic/","about":"personal finance, mobile app"},{"@type":"CreativeWork","name":"Share registry","description":"A web platform where funds and private companies keep track of who owns what. They use it to set unit prices, approve subscriptions and redemptions, pay distributions and hold investor meetings. Part of it was already built when I joined, so I designed around that, with no references to lean on.","url":"https://tanetsd.shintio.space/work/share-registry/","about":"fintech, investment management, B2B web platform"},{"@type":"CreativeWork","name":"Interpretr AI","description":"An iOS app for people who want to make sense of their dreams. The AI finds the symbols in a dream, explains them and turns the dream into a picture, while a sleep tracker shows how well you rest. I led the design from the approved wireframes and stayed with the developers through the build.","url":"https://tanetsd.shintio.space/work/interpretr-ai/","about":"AI, wellbeing, iOS app"},{"@type":"CreativeWork","name":"Car service app","description":"A loyalty app for a pickup truck dealer with its own service centres. Owners earn rewards and use them to pay part of the bill, book a service and see before and after photos of the work on their truck. I designed the whole app on my own, for iOS and Android.","url":"https://tanetsd.shintio.space/work/car-service-app/","about":"automotive, loyalty, iOS and Android app"},{"@type":"CreativeWork","name":"PulsePoint","description":"A platform that runs surveys by automated phone calls and text messages, then sums up the answers with AI. The client came with an AI-generated MVP where a whole survey lived on one long page. As the only designer, I split it into clear steps, from setup to results, and put together a component library.","url":"https://tanetsd.shintio.space/work/pulsepoint/","about":"B2B SaaS, AI phone and SMS surveys"},{"@type":"CreativeWork","name":"Websites","description":"Company sites and landing pages for very different businesses: a GPU cloud provider, an accounting software company, a property developer, a plastic surgery clinic, a holiday park by the sea and more. I mostly design apps, but websites come up in my work all the time, and I designed all of these.","url":"https://tanetsd.shintio.space/work/websites/","about":"company websites and landing pages"}]}</script>
+</head>
+<body>
+<header class="site-header container">
+<a class="site-name" href="/">Dmytro Tanets</a>
+<nav class="site-nav" aria-label="Main">
+<a href="/#work">Work</a>
+<a href="/cv.pdf">CV</a>
+<a href="/contact/">Contact</a>
+</nav>
+</header>
+<main class="container">
+<section class="hero">
+<h1 class="display">Product designer. Good with messy briefs. Often the whole design team.</h1>
+</section>
+<section class="work" id="work" aria-label="Work">
+<a class="card" href="/work/my-money-medic/">
+<picture>
+<source type="image/avif" srcset="/media/my-money-medic/thumb-640.avif 640w, /media/my-money-medic/thumb-960.avif 960w, /media/my-money-medic/thumb-1280.avif 1280w, /media/my-money-medic/thumb-1920.avif 1920w, /media/my-money-medic/thumb-2560.avif 2560w, /media/my-money-medic/thumb-2880.avif 2880w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/my-money-medic/thumb-640.webp 640w, /media/my-money-medic/thumb-960.webp 960w, /media/my-money-medic/thumb-1280.webp 1280w, /media/my-money-medic/thumb-1920.webp 1920w, /media/my-money-medic/thumb-2560.webp 2560w, /media/my-money-medic/thumb-2880.webp 2880w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/my-money-medic/thumb-1280.jpg" srcset="/media/my-money-medic/thumb-640.jpg 640w, /media/my-money-medic/thumb-960.jpg 960w, /media/my-money-medic/thumb-1280.jpg 1280w, /media/my-money-medic/thumb-1920.jpg 1920w, /media/my-money-medic/thumb-2560.jpg 2560w, /media/my-money-medic/thumb-2880.jpg 2880w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="2880" height="2160" alt="My Money Medic home screen on a phone: overall wellbeing score of 78% on a dark green interface" class="ratio-4x3 thumb" style="view-transition-name: thumb-my-money-medic" loading="eager" fetchpriority="high">
+</picture>
+<h2>My Money Medic</h2>
+<p>A personal finance app that started as a barely working prototype.</p>
+</a>
+<a class="card" href="/work/share-registry/">
+<picture>
+<source type="image/avif" srcset="/media/share-registry/thumb-640.avif 640w, /media/share-registry/thumb-960.avif 960w, /media/share-registry/thumb-1280.avif 1280w, /media/share-registry/thumb-1920.avif 1920w, /media/share-registry/thumb-2560.avif 2560w, /media/share-registry/thumb-2880.avif 2880w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/share-registry/thumb-640.webp 640w, /media/share-registry/thumb-960.webp 960w, /media/share-registry/thumb-1280.webp 1280w, /media/share-registry/thumb-1920.webp 1920w, /media/share-registry/thumb-2560.webp 2560w, /media/share-registry/thumb-2880.webp 2880w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/share-registry/thumb-1280.jpg" srcset="/media/share-registry/thumb-640.jpg 640w, /media/share-registry/thumb-960.jpg 960w, /media/share-registry/thumb-1280.jpg 1280w, /media/share-registry/thumb-1920.jpg 1920w, /media/share-registry/thumb-2560.jpg 2560w, /media/share-registry/thumb-2880.jpg 2880w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="2880" height="2160" alt="A laptop showing the share registry dashboard on a dark blue background" class="ratio-4x3 thumb" style="view-transition-name: thumb-share-registry" loading="eager">
+</picture>
+<h2>Share registry</h2>
+<p>A web platform where funds manage investors, unit prices and distributions.</p>
+</a>
+<a class="card" href="/work/interpretr-ai/">
+<picture>
+<source type="image/avif" srcset="/media/interpretr-ai/thumb-640.avif 640w, /media/interpretr-ai/thumb-960.avif 960w, /media/interpretr-ai/thumb-1280.avif 1280w, /media/interpretr-ai/thumb-1920.avif 1920w, /media/interpretr-ai/thumb-2560.avif 2560w, /media/interpretr-ai/thumb-2880.avif 2880w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/interpretr-ai/thumb-640.webp 640w, /media/interpretr-ai/thumb-960.webp 960w, /media/interpretr-ai/thumb-1280.webp 1280w, /media/interpretr-ai/thumb-1920.webp 1920w, /media/interpretr-ai/thumb-2560.webp 2560w, /media/interpretr-ai/thumb-2880.webp 2880w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/interpretr-ai/thumb-1280.jpg" srcset="/media/interpretr-ai/thumb-640.jpg 640w, /media/interpretr-ai/thumb-960.jpg 960w, /media/interpretr-ai/thumb-1280.jpg 1280w, /media/interpretr-ai/thumb-1920.jpg 1920w, /media/interpretr-ai/thumb-2560.jpg 2560w, /media/interpretr-ai/thumb-2880.jpg 2880w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="2880" height="2160" alt="Hand holding a phone with the Interpretr AI home screen: latest dreams and sleep quality score" class="ratio-4x3 thumb" style="view-transition-name: thumb-interpretr-ai" loading="eager">
+</picture>
+<h2>Interpretr AI</h2>
+<p>An iOS app that interprets your dreams and tracks your sleep.</p>
+</a>
+<a class="card" href="/work/car-service-app/">
+<picture>
+<source type="image/avif" srcset="/media/car-service-app/thumb-640.avif 640w, /media/car-service-app/thumb-960.avif 960w, /media/car-service-app/thumb-1280.avif 1280w, /media/car-service-app/thumb-1920.avif 1920w, /media/car-service-app/thumb-2560.avif 2560w, /media/car-service-app/thumb-2880.avif 2880w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/car-service-app/thumb-640.webp 640w, /media/car-service-app/thumb-960.webp 960w, /media/car-service-app/thumb-1280.webp 1280w, /media/car-service-app/thumb-1920.webp 1920w, /media/car-service-app/thumb-2560.webp 2560w, /media/car-service-app/thumb-2880.webp 2880w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/car-service-app/thumb-1280.jpg" srcset="/media/car-service-app/thumb-640.jpg 640w, /media/car-service-app/thumb-960.jpg 960w, /media/car-service-app/thumb-1280.jpg 1280w, /media/car-service-app/thumb-1920.jpg 1920w, /media/car-service-app/thumb-2560.jpg 2560w, /media/car-service-app/thumb-2880.jpg 2880w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="2880" height="2160" alt="Car service app home screen on a phone: the customer's car, quick actions and upcoming appointments" class="ratio-4x3 thumb" style="view-transition-name: thumb-car-service-app" loading="eager">
+</picture>
+<h2>Car service app</h2>
+<p>A loyalty and service app for pickup truck owners.</p>
+</a>
+<a class="card" href="/work/pulsepoint/">
+<picture>
+<source type="image/avif" srcset="/media/pulsepoint/thumb-640.avif 640w, /media/pulsepoint/thumb-960.avif 960w, /media/pulsepoint/thumb-1280.avif 1280w, /media/pulsepoint/thumb-1920.avif 1920w, /media/pulsepoint/thumb-2560.avif 2560w, /media/pulsepoint/thumb-2880.avif 2880w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/pulsepoint/thumb-640.webp 640w, /media/pulsepoint/thumb-960.webp 960w, /media/pulsepoint/thumb-1280.webp 1280w, /media/pulsepoint/thumb-1920.webp 1920w, /media/pulsepoint/thumb-2560.webp 2560w, /media/pulsepoint/thumb-2880.webp 2880w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/pulsepoint/thumb-1280.jpg" srcset="/media/pulsepoint/thumb-640.jpg 640w, /media/pulsepoint/thumb-960.jpg 960w, /media/pulsepoint/thumb-1280.jpg 1280w, /media/pulsepoint/thumb-1920.jpg 1920w, /media/pulsepoint/thumb-2560.jpg 2560w, /media/pulsepoint/thumb-2880.jpg 2880w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="2880" height="2160" alt="A laptop showing the PulsePoint survey results screen on a purple background" class="ratio-4x3 thumb" style="view-transition-name: thumb-pulsepoint" loading="eager">
+</picture>
+<h2>PulsePoint</h2>
+<p>An AI platform that runs phone and SMS surveys from setup to results.</p>
+</a>
+<a class="card" href="/work/websites/">
+<div class="ratio-4x3 thumb carousel" style="view-transition-name: thumb-websites; --screens: 11">
+<div class="carousel-track">
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-sharon-ai-640.avif 640w, /media/websites/screen-sharon-ai-960.avif 960w, /media/websites/screen-sharon-ai-1280.avif 1280w, /media/websites/screen-sharon-ai-1440.avif 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/websites/screen-sharon-ai-640.webp 640w, /media/websites/screen-sharon-ai-960.webp 960w, /media/websites/screen-sharon-ai-1280.webp 1280w, /media/websites/screen-sharon-ai-1440.webp 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/websites/screen-sharon-ai-1280.jpg" srcset="/media/websites/screen-sharon-ai-640.jpg 640w, /media/websites/screen-sharon-ai-960.jpg 960w, /media/websites/screen-sharon-ai-1280.jpg 1280w, /media/websites/screen-sharon-ai-1440.jpg 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="1440" height="900" alt="Sharon AI website, GPU cloud provider" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-qre-640.avif 640w, /media/websites/screen-qre-960.avif 960w, /media/websites/screen-qre-1280.avif 1280w, /media/websites/screen-qre-1440.avif 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/websites/screen-qre-640.webp 640w, /media/websites/screen-qre-960.webp 960w, /media/websites/screen-qre-1280.webp 1280w, /media/websites/screen-qre-1440.webp 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/websites/screen-qre-1280.jpg" srcset="/media/websites/screen-qre-640.jpg 640w, /media/websites/screen-qre-960.jpg 960w, /media/websites/screen-qre-1280.jpg 1280w, /media/websites/screen-qre-1440.jpg 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="1440" height="900" alt="QRE website, AI engineering company" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-reckon-labs-640.avif 640w, /media/websites/screen-reckon-labs-960.avif 960w, /media/websites/screen-reckon-labs-1280.avif 1280w, /media/websites/screen-reckon-labs-1440.avif 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/websites/screen-reckon-labs-640.webp 640w, /media/websites/screen-reckon-labs-960.webp 960w, /media/websites/screen-reckon-labs-1280.webp 1280w, /media/websites/screen-reckon-labs-1440.webp 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/websites/screen-reckon-labs-1280.jpg" srcset="/media/websites/screen-reckon-labs-640.jpg 640w, /media/websites/screen-reckon-labs-960.jpg 960w, /media/websites/screen-reckon-labs-1280.jpg 1280w, /media/websites/screen-reckon-labs-1440.jpg 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="1440" height="900" alt="Reckon Labs website, accounting software lab" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-tuross-beach-640.avif 640w, /media/websites/screen-tuross-beach-960.avif 960w, /media/websites/screen-tuross-beach-1280.avif 1280w, /media/websites/screen-tuross-beach-1440.avif 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/websites/screen-tuross-beach-640.webp 640w, /media/websites/screen-tuross-beach-960.webp 960w, /media/websites/screen-tuross-beach-1280.webp 1280w, /media/websites/screen-tuross-beach-1440.webp 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/websites/screen-tuross-beach-1280.jpg" srcset="/media/websites/screen-tuross-beach-640.jpg 640w, /media/websites/screen-tuross-beach-960.jpg 960w, /media/websites/screen-tuross-beach-1280.jpg 1280w, /media/websites/screen-tuross-beach-1440.jpg 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="1440" height="900" alt="Tuross Beach website, cabins and campsites by the sea" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-tcn-640.avif 640w, /media/websites/screen-tcn-960.avif 960w, /media/websites/screen-tcn-1280.avif 1280w, /media/websites/screen-tcn-1440.avif 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/websites/screen-tcn-640.webp 640w, /media/websites/screen-tcn-960.webp 960w, /media/websites/screen-tcn-1280.webp 1280w, /media/websites/screen-tcn-1440.webp 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/websites/screen-tcn-1280.jpg" srcset="/media/websites/screen-tcn-640.jpg 640w, /media/websites/screen-tcn-960.jpg 960w, /media/websites/screen-tcn-1280.jpg 1280w, /media/websites/screen-tcn-1440.jpg 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="1440" height="900" alt="The Capital Network website, investor relations agency" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-top-end-energy-640.avif 640w, /media/websites/screen-top-end-energy-960.avif 960w, /media/websites/screen-top-end-energy-1280.avif 1280w, /media/websites/screen-top-end-energy-1440.avif 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/websites/screen-top-end-energy-640.webp 640w, /media/websites/screen-top-end-energy-960.webp 960w, /media/websites/screen-top-end-energy-1280.webp 1280w, /media/websites/screen-top-end-energy-1440.webp 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/websites/screen-top-end-energy-1280.jpg" srcset="/media/websites/screen-top-end-energy-640.jpg 640w, /media/websites/screen-top-end-energy-960.jpg 960w, /media/websites/screen-top-end-energy-1280.jpg 1280w, /media/websites/screen-top-end-energy-1440.jpg 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="1440" height="900" alt="Top End Energy website, natural hydrogen and helium company" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-infomatix-640.avif 640w, /media/websites/screen-infomatix-960.avif 960w, /media/websites/screen-infomatix-1280.avif 1280w, /media/websites/screen-infomatix-1440.avif 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/websites/screen-infomatix-640.webp 640w, /media/websites/screen-infomatix-960.webp 960w, /media/websites/screen-infomatix-1280.webp 1280w, /media/websites/screen-infomatix-1440.webp 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/websites/screen-infomatix-1280.jpg" srcset="/media/websites/screen-infomatix-640.jpg 640w, /media/websites/screen-infomatix-960.jpg 960w, /media/websites/screen-infomatix-1280.jpg 1280w, /media/websites/screen-infomatix-1440.jpg 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="1440" height="900" alt="Infomatix website, ESG research company" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-poghosyan-clinic-640.avif 640w, /media/websites/screen-poghosyan-clinic-960.avif 960w, /media/websites/screen-poghosyan-clinic-1280.avif 1280w, /media/websites/screen-poghosyan-clinic-1440.avif 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/websites/screen-poghosyan-clinic-640.webp 640w, /media/websites/screen-poghosyan-clinic-960.webp 960w, /media/websites/screen-poghosyan-clinic-1280.webp 1280w, /media/websites/screen-poghosyan-clinic-1440.webp 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/websites/screen-poghosyan-clinic-1280.jpg" srcset="/media/websites/screen-poghosyan-clinic-640.jpg 640w, /media/websites/screen-poghosyan-clinic-960.jpg 960w, /media/websites/screen-poghosyan-clinic-1280.jpg 1280w, /media/websites/screen-poghosyan-clinic-1440.jpg 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="1440" height="900" alt="Poghosyan Clinic website, plastic surgery clinic" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-bare-media-640.avif 640w, /media/websites/screen-bare-media-960.avif 960w, /media/websites/screen-bare-media-1280.avif 1280w, /media/websites/screen-bare-media-1440.avif 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/websites/screen-bare-media-640.webp 640w, /media/websites/screen-bare-media-960.webp 960w, /media/websites/screen-bare-media-1280.webp 1280w, /media/websites/screen-bare-media-1440.webp 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/websites/screen-bare-media-1280.jpg" srcset="/media/websites/screen-bare-media-640.jpg 640w, /media/websites/screen-bare-media-960.jpg 960w, /media/websites/screen-bare-media-1280.jpg 1280w, /media/websites/screen-bare-media-1440.jpg 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="1440" height="900" alt="Bare Media website, IT services company" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-indigo-capital-640.avif 640w, /media/websites/screen-indigo-capital-960.avif 960w, /media/websites/screen-indigo-capital-1280.avif 1280w, /media/websites/screen-indigo-capital-1440.avif 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/websites/screen-indigo-capital-640.webp 640w, /media/websites/screen-indigo-capital-960.webp 960w, /media/websites/screen-indigo-capital-1280.webp 1280w, /media/websites/screen-indigo-capital-1440.webp 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/websites/screen-indigo-capital-1280.jpg" srcset="/media/websites/screen-indigo-capital-640.jpg 640w, /media/websites/screen-indigo-capital-960.jpg 960w, /media/websites/screen-indigo-capital-1280.jpg 1280w, /media/websites/screen-indigo-capital-1440.jpg 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="1440" height="900" alt="Indigo Capital website, residential property developer" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-defiway-640.avif 640w, /media/websites/screen-defiway-960.avif 960w, /media/websites/screen-defiway-1280.avif 1280w, /media/websites/screen-defiway-1440.avif 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/websites/screen-defiway-640.webp 640w, /media/websites/screen-defiway-960.webp 960w, /media/websites/screen-defiway-1280.webp 1280w, /media/websites/screen-defiway-1440.webp 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/websites/screen-defiway-1280.jpg" srcset="/media/websites/screen-defiway-640.jpg 640w, /media/websites/screen-defiway-960.jpg 960w, /media/websites/screen-defiway-1280.jpg 1280w, /media/websites/screen-defiway-1440.jpg 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="1440" height="900" alt="Defiway API website, crypto bridging API" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-sharon-ai-640.avif 640w, /media/websites/screen-sharon-ai-960.avif 960w, /media/websites/screen-sharon-ai-1280.avif 1280w, /media/websites/screen-sharon-ai-1440.avif 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/websites/screen-sharon-ai-640.webp 640w, /media/websites/screen-sharon-ai-960.webp 960w, /media/websites/screen-sharon-ai-1280.webp 1280w, /media/websites/screen-sharon-ai-1440.webp 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/websites/screen-sharon-ai-1280.jpg" srcset="/media/websites/screen-sharon-ai-640.jpg 640w, /media/websites/screen-sharon-ai-960.jpg 960w, /media/websites/screen-sharon-ai-1280.jpg 1280w, /media/websites/screen-sharon-ai-1440.jpg 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="1440" height="900" alt="" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-qre-640.avif 640w, /media/websites/screen-qre-960.avif 960w, /media/websites/screen-qre-1280.avif 1280w, /media/websites/screen-qre-1440.avif 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/websites/screen-qre-640.webp 640w, /media/websites/screen-qre-960.webp 960w, /media/websites/screen-qre-1280.webp 1280w, /media/websites/screen-qre-1440.webp 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/websites/screen-qre-1280.jpg" srcset="/media/websites/screen-qre-640.jpg 640w, /media/websites/screen-qre-960.jpg 960w, /media/websites/screen-qre-1280.jpg 1280w, /media/websites/screen-qre-1440.jpg 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="1440" height="900" alt="" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-reckon-labs-640.avif 640w, /media/websites/screen-reckon-labs-960.avif 960w, /media/websites/screen-reckon-labs-1280.avif 1280w, /media/websites/screen-reckon-labs-1440.avif 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/websites/screen-reckon-labs-640.webp 640w, /media/websites/screen-reckon-labs-960.webp 960w, /media/websites/screen-reckon-labs-1280.webp 1280w, /media/websites/screen-reckon-labs-1440.webp 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/websites/screen-reckon-labs-1280.jpg" srcset="/media/websites/screen-reckon-labs-640.jpg 640w, /media/websites/screen-reckon-labs-960.jpg 960w, /media/websites/screen-reckon-labs-1280.jpg 1280w, /media/websites/screen-reckon-labs-1440.jpg 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="1440" height="900" alt="" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-tuross-beach-640.avif 640w, /media/websites/screen-tuross-beach-960.avif 960w, /media/websites/screen-tuross-beach-1280.avif 1280w, /media/websites/screen-tuross-beach-1440.avif 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/websites/screen-tuross-beach-640.webp 640w, /media/websites/screen-tuross-beach-960.webp 960w, /media/websites/screen-tuross-beach-1280.webp 1280w, /media/websites/screen-tuross-beach-1440.webp 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/websites/screen-tuross-beach-1280.jpg" srcset="/media/websites/screen-tuross-beach-640.jpg 640w, /media/websites/screen-tuross-beach-960.jpg 960w, /media/websites/screen-tuross-beach-1280.jpg 1280w, /media/websites/screen-tuross-beach-1440.jpg 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="1440" height="900" alt="" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-tcn-640.avif 640w, /media/websites/screen-tcn-960.avif 960w, /media/websites/screen-tcn-1280.avif 1280w, /media/websites/screen-tcn-1440.avif 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/websites/screen-tcn-640.webp 640w, /media/websites/screen-tcn-960.webp 960w, /media/websites/screen-tcn-1280.webp 1280w, /media/websites/screen-tcn-1440.webp 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/websites/screen-tcn-1280.jpg" srcset="/media/websites/screen-tcn-640.jpg 640w, /media/websites/screen-tcn-960.jpg 960w, /media/websites/screen-tcn-1280.jpg 1280w, /media/websites/screen-tcn-1440.jpg 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="1440" height="900" alt="" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-top-end-energy-640.avif 640w, /media/websites/screen-top-end-energy-960.avif 960w, /media/websites/screen-top-end-energy-1280.avif 1280w, /media/websites/screen-top-end-energy-1440.avif 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/websites/screen-top-end-energy-640.webp 640w, /media/websites/screen-top-end-energy-960.webp 960w, /media/websites/screen-top-end-energy-1280.webp 1280w, /media/websites/screen-top-end-energy-1440.webp 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/websites/screen-top-end-energy-1280.jpg" srcset="/media/websites/screen-top-end-energy-640.jpg 640w, /media/websites/screen-top-end-energy-960.jpg 960w, /media/websites/screen-top-end-energy-1280.jpg 1280w, /media/websites/screen-top-end-energy-1440.jpg 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="1440" height="900" alt="" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-infomatix-640.avif 640w, /media/websites/screen-infomatix-960.avif 960w, /media/websites/screen-infomatix-1280.avif 1280w, /media/websites/screen-infomatix-1440.avif 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/websites/screen-infomatix-640.webp 640w, /media/websites/screen-infomatix-960.webp 960w, /media/websites/screen-infomatix-1280.webp 1280w, /media/websites/screen-infomatix-1440.webp 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/websites/screen-infomatix-1280.jpg" srcset="/media/websites/screen-infomatix-640.jpg 640w, /media/websites/screen-infomatix-960.jpg 960w, /media/websites/screen-infomatix-1280.jpg 1280w, /media/websites/screen-infomatix-1440.jpg 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="1440" height="900" alt="" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-poghosyan-clinic-640.avif 640w, /media/websites/screen-poghosyan-clinic-960.avif 960w, /media/websites/screen-poghosyan-clinic-1280.avif 1280w, /media/websites/screen-poghosyan-clinic-1440.avif 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/websites/screen-poghosyan-clinic-640.webp 640w, /media/websites/screen-poghosyan-clinic-960.webp 960w, /media/websites/screen-poghosyan-clinic-1280.webp 1280w, /media/websites/screen-poghosyan-clinic-1440.webp 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/websites/screen-poghosyan-clinic-1280.jpg" srcset="/media/websites/screen-poghosyan-clinic-640.jpg 640w, /media/websites/screen-poghosyan-clinic-960.jpg 960w, /media/websites/screen-poghosyan-clinic-1280.jpg 1280w, /media/websites/screen-poghosyan-clinic-1440.jpg 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="1440" height="900" alt="" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-bare-media-640.avif 640w, /media/websites/screen-bare-media-960.avif 960w, /media/websites/screen-bare-media-1280.avif 1280w, /media/websites/screen-bare-media-1440.avif 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/websites/screen-bare-media-640.webp 640w, /media/websites/screen-bare-media-960.webp 960w, /media/websites/screen-bare-media-1280.webp 1280w, /media/websites/screen-bare-media-1440.webp 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/websites/screen-bare-media-1280.jpg" srcset="/media/websites/screen-bare-media-640.jpg 640w, /media/websites/screen-bare-media-960.jpg 960w, /media/websites/screen-bare-media-1280.jpg 1280w, /media/websites/screen-bare-media-1440.jpg 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="1440" height="900" alt="" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-indigo-capital-640.avif 640w, /media/websites/screen-indigo-capital-960.avif 960w, /media/websites/screen-indigo-capital-1280.avif 1280w, /media/websites/screen-indigo-capital-1440.avif 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/websites/screen-indigo-capital-640.webp 640w, /media/websites/screen-indigo-capital-960.webp 960w, /media/websites/screen-indigo-capital-1280.webp 1280w, /media/websites/screen-indigo-capital-1440.webp 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/websites/screen-indigo-capital-1280.jpg" srcset="/media/websites/screen-indigo-capital-640.jpg 640w, /media/websites/screen-indigo-capital-960.jpg 960w, /media/websites/screen-indigo-capital-1280.jpg 1280w, /media/websites/screen-indigo-capital-1440.jpg 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="1440" height="900" alt="" class="carousel-screen" fetchpriority="low">
+</picture>
+<picture>
+<source type="image/avif" srcset="/media/websites/screen-defiway-640.avif 640w, /media/websites/screen-defiway-960.avif 960w, /media/websites/screen-defiway-1280.avif 1280w, /media/websites/screen-defiway-1440.avif 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/websites/screen-defiway-640.webp 640w, /media/websites/screen-defiway-960.webp 960w, /media/websites/screen-defiway-1280.webp 1280w, /media/websites/screen-defiway-1440.webp 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)">
+<img src="/media/websites/screen-defiway-1280.jpg" srcset="/media/websites/screen-defiway-640.jpg 640w, /media/websites/screen-defiway-960.jpg 960w, /media/websites/screen-defiway-1280.jpg 1280w, /media/websites/screen-defiway-1440.jpg 1440w" sizes="(min-width: 1920px) 845px, (min-width: 600px) calc(44.44vw - 8px), calc(100vw - 40px)" width="1440" height="900" alt="" class="carousel-screen" fetchpriority="low">
+</picture>
+</div>
+</div>
+<h2>Websites</h2>
+<p>Landing pages and company sites for all sorts of businesses.</p>
+</a>
+</section>
+</main>
+<footer class="site-footer container" id="site-footer">
+<a href="mailto:dmitriytanets@gmail.com">dmitriytanets@gmail.com</a>
+</footer>
+</body>
+</html>

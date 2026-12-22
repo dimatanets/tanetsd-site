@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F2F2F2">
+<title>Contact | Dmytro Tanets</title>
+<meta name="description" content="Contact Dmytro Tanets, product designer in Oradea, Romania: Telegram, phone, WhatsApp, email and LinkedIn.">
+<link rel="canonical" href="https://tanetsd.shintio.space/contact/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for AI assistants">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dmytro Tanets">
+<meta property="og:title" content="Contact | Dmytro Tanets">
+<meta property="og:description" content="Contact Dmytro Tanets, product designer in Oradea, Romania: Telegram, phone, WhatsApp, email and LinkedIn.">
+<meta property="og:url" content="https://tanetsd.shintio.space/contact/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contact | Dmytro Tanets">
+<meta name="twitter:description" content="Contact Dmytro Tanets, product designer in Oradea, Romania: Telegram, phone, WhatsApp, email and LinkedIn.">
+<meta property="og:image" content="https://tanetsd.shintio.space/media/my-money-medic/thumb-1280.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="My Money Medic home screen on a phone: overall wellbeing score of 78% on a dark green interface">
+<meta name="twitter:image" content="https://tanetsd.shintio.space/media/my-money-medic/thumb-1280.jpg">
+<meta name="twitter:image:alt" content="My Money Medic home screen on a phone: overall wellbeing score of 78% on a dark green interface">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-tight-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script src="/main.js" defer></script>
+<!-- Pages are prepared in the background, so the thumb animation has a ready page to land on:
+     Next project and All projects right away, other links when hovered or pressed -->
+<script type="speculationrules">{"prerender":[{"where":{"selector_matches":".next, .back"},"eagerness":"immediate"},{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+<script>
+// Carousels follow the clock, so the home thumb and the case page show the same screens during the transition.
+document.documentElement.style.setProperty('--now', (Date.now() % 3600000) + 'ms');
+</script>
+
+<script>
+// Only one thumb travels in a transition: the one of the case being opened, or of the case being left for the home page.
+const slugOf = (u) => new URL(u, location.href).pathname.split('/work/')[1]?.split('/')[0];
+const keepOnly = (slug) => document.querySelectorAll('.thumb').forEach((t) => {
+  if (t.style.viewTransitionName !== 'thumb-' + slug) t.style.viewTransitionName = 'none';
+});
+addEventListener('pageswap', (e) => {
+  if (!e.viewTransition || !e.activation?.entry) return;
+  keepOnly(slugOf(e.activation.entry.url) || slugOf(location.href));
+});
+addEventListener('pagereveal', (e) => {
+  if (!e.viewTransition || !window.navigation?.activation?.from) return;
+  const here = slugOf(location.href);
+  const from = slugOf(navigation.activation.from.url);
+  keepOnly(here || from);
+  // Back on the home page: put that case's card on screen, so its thumb has somewhere to land.
+  if (!here && from) document.querySelector('.card[href$="/work/' + from + '/"]')?.scrollIntoView({ block: 'center', behavior: 'instant' });
+});
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","url":"https://tanetsd.shintio.space/contact/","mainEntity":{"@type":"Person","name":"Dmytro Tanets","jobTitle":"Product Designer","description":"Product designer with 10+ years in design and a focus on product design since 2018. Designs web platforms, mobile apps and websites, mostly in B2B and fintech. Good with messy briefs and often the only designer on the team. Open to full-time roles and freelance projects.","url":"https://tanetsd.shintio.space/","email":"mailto:dmitriytanets@gmail.com","telephone":"+40759386520","address":{"@type":"PostalAddress","addressLocality":"Oradea","addressCountry":"Romania"},"sameAs":["https://www.linkedin.com/in/dmitriytanets","https://t.me/tanetsdmitriy"],"knowsAbout":["Product design","UX design","UI design","Mobile app design","Web platforms","Fintech","B2B products","Design systems","Prototyping","UX audits","Website design"],"knowsLanguage":["en","uk","ru"]}}</script>
+</head>
+<body>
+<header class="site-header container">
+<a class="site-name" href="/">Dmytro Tanets</a>
+<nav class="site-nav" aria-label="Main">
+<a href="/#work">Work</a>
+<a href="/cv.pdf">CV</a>
+<a href="/contact/">Contact</a>
+</nav>
+</header>
+<main class="container">
+<div class="contact">
+<div>
+<h1 class="display">Got a role or a project? Let's talk.</h1>
+<dl class="contact-list">
+<div>
+<dt>Telegram</dt>
+<dd class="value"><a href="https://t.me/tanetsdmitriy">@tanetsdmitriy</a></dd>
+</div>
+<div>
+<dt>Phone</dt>
+<dd class="value"><a href="tel:+40759386520">+40 759 386 520</a></dd>
+<dd class="note">WhatsApp is available on the same number</dd>
+</div>
+<div>
+<dt>Email</dt>
+<dd class="value"><a href="mailto:dmitriytanets@gmail.com">dmitriytanets@gmail.com</a></dd>
+</div>
+<div>
+<dt>LinkedIn</dt>
+<dd class="value"><a href="https://www.linkedin.com/in/dmitriytanets">in/dmitriytanets</a></dd>
+</div>
+</dl>
+</div>
+<div class="contact-image">
+<picture>
+<source type="image/avif" srcset="/media/contact/photo-640.avif 640w, /media/contact/photo-960.avif 960w" sizes="(min-width: 1584px) 680px, (min-width: 960px) calc(44.44vw - 24px), (min-width: 600px) 88.88vw, calc(100vw - 40px)">
+<source type="image/webp" srcset="/media/contact/photo-640.webp 640w, /media/contact/photo-960.webp 960w" sizes="(min-width: 1584px) 680px, (min-width: 960px) calc(44.44vw - 24px), (min-width: 600px) 88.88vw, calc(100vw - 40px)">
+<img src="/media/contact/photo-960.jpg" srcset="/media/contact/photo-640.jpg 640w, /media/contact/photo-960.jpg 960w" sizes="(min-width: 1584px) 680px, (min-width: 960px) calc(44.44vw - 24px), (min-width: 600px) 88.88vw, calc(100vw - 40px)" width="960" height="1200" alt="A beagle in a red collar sitting on a chair at a desk with an open laptop" class="ratio-4x5" loading="eager">
+</picture>
+</div>
+</div>
+</main>
+<footer class="site-footer container" id="site-footer">
+<a href="mailto:dmitriytanets@gmail.com">dmitriytanets@gmail.com</a>
+</footer>
+</body>
+</html>

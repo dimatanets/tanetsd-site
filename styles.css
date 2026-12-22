@@ -1,0 +1,266 @@
+@font-face {
+  font-family: "Inter Tight";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/inter-tight-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter Tight";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/inter-tight-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter Tight";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/inter-tight-600.woff2") format("woff2");
+}
+
+/* Arial scaled to the width of Inter Tight, so text does not rewrap when the font loads */
+@font-face { font-family: "Inter Tight Fallback"; font-weight: 400; src: local("Arial"); size-adjust: 96.1%; }
+@font-face { font-family: "Inter Tight Fallback"; font-weight: 500; src: local("Arial"); size-adjust: 98.3%; }
+@font-face { font-family: "Inter Tight Fallback"; font-weight: 600; src: local("Arial Bold"); size-adjust: 93.2%; }
+
+:root {
+  --bg: #F2F2F2; /* page background; the build copies it into <meta name="theme-color"> */
+  --text: #111111;
+  --muted: #6b6b6b;
+  --shot: #E7E7E7; /* background behind screens; exported shots use the same colour */
+  --placeholder: #E3E3E3;
+  --display: clamp(36px, 4.44vw, 80px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body, h1, h2, p, figure, dl, dd { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 400 15px/1.5 "Inter Tight", "Inter Tight Fallback", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+/* Work in the menu scrolls smoothly to the projects */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+img, video { display: block; width: 100%; height: auto; }
+
+/* Same container for header, main and footer */
+.container {
+  max-width: 1920px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5.56vw, 107px);
+}
+
+.ratio-4x3 { aspect-ratio: 4 / 3; object-fit: cover; }
+.ratio-16x10 { aspect-ratio: 16 / 10; object-fit: cover; }
+.ratio-4x5 { aspect-ratio: 4 / 5; object-fit: cover; }
+.placeholder { width: 100%; background: var(--placeholder); }
+
+/* Video on the shot background: 1440x900 inside 1696x1060, as in Figma */
+.framed { padding: 4.717% 7.547%; background: var(--shot); }
+
+/* Endless carousel in a thumb. One step (screen + gap) is 74% of the card. */
+.carousel {
+  --step: 74cqw;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  overflow: hidden;
+  background: var(--shot);
+  container-type: inline-size;
+}
+.carousel-track {
+  display: flex;
+  flex: none;
+  transform: translateX(calc(15cqw - var(--step)));
+  animation: carousel calc(var(--screens) * 6s) linear infinite;
+  animation-delay: calc(-1 * mod(var(--now, 0ms), var(--screens) * 6s));
+  will-change: transform;
+}
+.carousel-screen { width: 70cqw; margin-right: 4cqw; aspect-ratio: 16 / 10; }
+@keyframes carousel {
+  to { transform: translateX(calc(15cqw - var(--step) * (var(--screens) + 1))); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track { animation: none; }
+}
+
+/* Header and footer */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding-block: 28px;
+  font-weight: 500;
+}
+.site-name { font-weight: 600; }
+.site-nav { display: flex; gap: 28px; }
+
+.site-footer {
+  display: grid;
+  margin-top: clamp(96px, 11.11vw, 213px);
+  padding-block: 32px;
+}
+
+@media (hover: hover) {
+  .site-nav a:hover,
+  .site-footer a:hover,
+  .contact-list a:hover,
+  .card:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .back:hover svg { transform: translateX(-3px); }
+  .next:hover .thumb { transform: scale(1.02); }
+}
+
+/* Home */
+.display {
+  font-size: var(--display);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+}
+.hero { padding-block: clamp(64px, 8.33vw, 160px) clamp(64px, 11.11vw, 213px); }
+.hero .display { max-width: 13.44em; }
+
+.work {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 16px;
+}
+.card { display: block; }
+.card h2 { margin-top: 12px; font-size: inherit; font-weight: 600; line-height: inherit; }
+.card p { color: var(--muted); }
+
+/* Case */
+.case {
+  display: grid;
+  grid-template-columns: calc(320px + 8.333vw) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+  padding-top: 40px;
+}
+.case-intro { position: sticky; top: 40px; }
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.back svg { width: 24px; height: 24px; fill: currentColor; transition: transform 0.2s; }
+.case-intro h1 {
+  margin-top: 32px;
+  font-size: clamp(32px, 3.05vw, 52px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.022em;
+}
+.case-intro p {
+  max-width: 400px;
+  margin-top: 16px;
+  color: #4a4a4a;
+  font-size: 17px;
+  line-height: 1.55;
+  letter-spacing: 0.005em;
+}
+.case-media { display: grid; gap: 16px; }
+
+.next {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 38%);
+  gap: 24px;
+  align-items: center;
+  margin-top: 80px;
+}
+.next span { display: block; color: var(--muted); }
+.next .thumb { overflow: hidden; transition: transform 0.4s; }
+.next strong {
+  display: block;
+  margin-top: 8px;
+  font-size: clamp(32px, 4.44vw, 80px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+}
+
+/* Contact */
+.contact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  align-items: start;
+  padding-top: 40px;
+}
+.contact-list { display: grid; gap: 32px; margin-top: 64px; }
+.contact-list dt, .contact-list .note { color: var(--muted); }
+.contact-list .value {
+  margin-top: 4px;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+.contact-list .note { margin-top: 6px; }
+.contact-image { width: 100%; max-width: 680px; justify-self: end; }
+
+@media (min-width: 1920px) {
+  .case { grid-template-columns: 480px minmax(0, 1fr); gap: 64px; }
+}
+
+/* Two-column pages collapse before the fixed left column gets cramped */
+@media (max-width: 959.98px) {
+  .case, .contact { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 24px; }
+  .case-intro { position: static; }
+  .case-media { gap: 8px; }
+  .next { margin-top: 56px; }
+  .contact-list { gap: 24px; margin-top: 40px; }
+  .contact-list .value { font-size: 22px; }
+  .contact-image { max-width: none; }
+}
+
+@media (max-width: 599.98px) {
+  .container { padding-inline: 20px; }
+  .site-header { padding-block: 20px; font-size: 14px; }
+  .site-nav { gap: 20px; }
+  .work { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .card { font-size: 14px; }
+}
+
+/* Home <-> case transition. CSS only: browsers without support just navigate.
+   The per-project view-transition-name is set inline on each thumb. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  .thumb { view-transition-class: thumb; }
+
+  ::view-transition { background: var(--bg); }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 200ms;
+    animation-timing-function: ease-out;
+  }
+  ::view-transition-group(.thumb) {
+    animation-duration: 450ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  /* Only the live new thumb travels: no cross-fade with a still of the old one.
+     For a picture both look the same; for a moving carousel the still would show double. */
+  ::view-transition-old(.thumb) { display: none; }
+  ::view-transition-new(.thumb) { animation: none; }
+  /* The old page fades out before the new one fades in, so the two never show text over text */
+  ::view-transition-old(root) { animation: 150ms ease-out both vt-fade-out; }
+  ::view-transition-new(root) { animation: 250ms ease-out 150ms both vt-fade-in; }
+}
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
